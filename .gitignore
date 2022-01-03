@@ -1,0 +1,13 @@
+# Build output that can be recreated
+/target
+Cargo.lock
+
+# Temporary files from experiments
+*.log
+*.tmp
+**/temp/*
+
+# Tooling dross
+node_modules/
+env/*/*.lock
+AGENTS.md
