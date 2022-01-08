@@ -1,3 +1,11 @@
+mod config;
+
+use config::SessionConfig;
+
 fn main() {
-    println!("EchoCircuit is warming up and listening for new experiments.");
+    let config = SessionConfig::default();
+    println!(
+        "EchoCircuit in evening mode, {} for this run.",
+        config.describe()
+    );
 }
