@@ -1,11 +1,14 @@
+mod cache;
 mod config;
 mod event;
 
+use cache::EventCache;
 use config::SessionConfig;
 use event::ChainEvent;
 
 fn main() {
     let config = SessionConfig::default();
+    let mut cache = EventCache::new(5);
     let events = vec![ChainEvent::stub()];
 
     println!(
@@ -15,6 +18,9 @@ fn main() {
     );
 
     for event in events {
+        cache.add(event);
         println!("  - {}", event.header());
     }
+
+    println!("Cache snapshot: {}", cache.summary());
 }

@@ -1,0 +1,26 @@
+use crate::event::ChainEvent;
+
+pub struct EventCache {
+    events: Vec<ChainEvent>,
+    limit: usize,
+}
+
+impl EventCache {
+    pub fn new(limit: usize) -> Self {
+        Self {
+            events: Vec::with_capacity(limit),
+            limit,
+        }
+    }
+
+    pub fn add(&mut self, event: ChainEvent) {
+        if self.events.len() >= self.limit {
+            self.events.remove(0);
+        }
+        self.events.push(event);
+    }
+
+    pub fn summary(&self) -> String {
+        format!("{} cached events, limit {}", self.events.len(), self.limit)
+    }
+}
