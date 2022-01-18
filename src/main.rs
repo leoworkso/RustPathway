@@ -1,15 +1,18 @@
 mod cache;
 mod config;
 mod event;
+mod sources;
 
 use cache::EventCache;
 use config::SessionConfig;
 use event::ChainEvent;
+use sources::SourceRegistry;
 
 fn main() {
     let config = SessionConfig::default();
     let mut cache = EventCache::new(5);
-    let events = vec![ChainEvent::stub()];
+    let registry = SourceRegistry::default_sources();
+    let events = registry.poll();
 
     println!(
         "EchoCircuit in evening mode, {} for this run with {} preview events.",
