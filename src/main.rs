@@ -1,11 +1,13 @@
 mod cache;
 mod config;
 mod event;
+mod report;
 mod sources;
 
 use cache::EventCache;
 use config::SessionConfig;
 use event::ChainEvent;
+use report::render_insights;
 use sources::SourceRegistry;
 
 fn main() {
@@ -20,10 +22,15 @@ fn main() {
         events.len()
     );
 
-    for event in events {
-        cache.add(event);
+    for event in &events {
+        cache.add(event.clone());
         println!("  - {}", event.header());
     }
 
     println!("Cache snapshot: {}", cache.summary());
+
+    let insights = render_insights(&events);
+    for insight in insights {
+        println!("  * {}: {}", insight.headline, insight.body);
+    }
 }

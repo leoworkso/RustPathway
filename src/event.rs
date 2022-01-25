@@ -1,6 +1,6 @@
 use std::time::{Duration, SystemTime};
 
-#[derive(Debug)]
+#[derive(Clone, Debug)]
 pub struct ChainEvent {
     pub source: String,
     pub description: String,
