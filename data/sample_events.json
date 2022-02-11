@@ -1,0 +1,12 @@
+[
+  {
+    "source": "ethereum-scanner",
+    "description": "High gas window seen",
+    "confidence": 45
+  },
+  {
+    "source": "polygon-mempool",
+    "description": "New bundle ratched",
+    "confidence": 28
+  }
+]
