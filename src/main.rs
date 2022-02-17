@@ -1,17 +1,18 @@
 mod cache;
+mod cli;
 mod config;
 mod event;
 mod report;
 mod sources;
 
 use cache::EventCache;
-use config::SessionConfig;
+use cli::load_config;
 use event::ChainEvent;
 use report::render_insights;
 use sources::SourceRegistry;
 
 fn main() {
-    let config = SessionConfig::default();
+    let config = load_config();
     let mut cache = EventCache::new(5);
     let registry = SourceRegistry::default_sources();
     let events = registry.poll();

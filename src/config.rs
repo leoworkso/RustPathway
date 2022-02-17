@@ -24,4 +24,9 @@ impl SessionConfig {
             self.lookback.as_secs()
         )
     }
+
+    pub fn with_focus(mut self, focus: String) -> Self {
+        self.focus_chain = focus;
+        self
+    }
 }
