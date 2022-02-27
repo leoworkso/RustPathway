@@ -7,7 +7,6 @@ mod sources;
 
 use cache::EventCache;
 use cli::load_config;
-use event::ChainEvent;
 use report::render_insights;
 use sources::SourceRegistry;
 
@@ -25,7 +24,7 @@ fn main() {
 
     for event in &events {
         cache.add(event.clone());
-        println!("  - {}", event.header());
+        println!("  - {}: {}", event.header(), event.description);
     }
 
     println!("Cache snapshot: {}", cache.summary());
